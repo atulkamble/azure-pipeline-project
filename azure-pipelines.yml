@@ -17,6 +17,7 @@ stages:
             displayName: 'Run Python Script'
 
   - stage: DockerBuild
+    dependsOn: Build
     jobs:
       - job: DockerBuildJob
         steps:
@@ -24,21 +25,10 @@ stages:
               docker build -t pythonapp:latest .
             displayName: 'Build Docker Image'
 
-  - stage: DockerImageList
-    jobs:
-      - job: DockerImageListJob
-        steps:
           - script: |
               docker images
             displayName: 'List Docker Images'
-            
-  - stage: DockerImageRun
-    dependsOn: DockerBuild
-    jobs:
-      - job: DockerRunJob
-        steps:
+
           - script: |
               docker run --rm pythonapp:latest
-            displayName: 'Run Docker Container'          
-
-      
+            displayName: 'Run Docker Container'
