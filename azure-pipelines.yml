@@ -13,8 +13,9 @@ stages:
           - script: |
               echo "Checking Python version"
               python --version
-              python helloworld.py
-            displayName: 'Run Python Script'
+              python -m pip install -r requirements.txt
+              python -m unittest -v
+            displayName: 'Install dependencies and run tests'
 
   - stage: DockerBuild
     dependsOn: Build
@@ -30,5 +31,14 @@ stages:
             displayName: 'List Docker Images'
 
           - script: |
-              docker run --rm pythonapp:latest
-            displayName: 'Run Docker Container'
+              docker run --rm -d --name pythonapp -p 8080:8080 pythonapp:latest
+              for i in {1..20}; do
+                if curl --fail --silent http://localhost:8080/health; then
+                  docker stop pythonapp
+                  exit 0
+                fi
+                sleep 1
+              done
+              docker stop pythonapp
+              exit 1
+            displayName: 'Run and verify Docker Container'
