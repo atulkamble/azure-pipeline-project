@@ -32,7 +32,8 @@ stages:
               docker images
             displayName: 'List Docker Images'
             
-  - stage: DockerRun
+  - stage: DockerImageRun
+    dependsOn: DockerBuild
     jobs:
       - job: DockerRunJob
         steps:
