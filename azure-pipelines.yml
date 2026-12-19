@@ -15,3 +15,29 @@ stages:
               python --version
               python helloworld.py
             displayName: 'Run Python Script'
+
+  - stage: DockerBuild
+    jobs:
+      - job: DockerBuildJob
+        steps:
+          - script: |
+              docker build -t pythonapp:latest .
+            displayName: 'Build Docker Image'
+
+  - stage: DockerImageList
+    jobs:
+      - job: DockerImageListJob
+        steps:
+          - script: |
+              docker images
+            displayName: 'List Docker Images'
+            
+  - stage: DockerRun
+    jobs:
+      - job: DockerRunJob
+        steps:
+          - script: |
+              docker run --rm pythonapp:latest
+            displayName: 'Run Docker Container'          
+
+      
