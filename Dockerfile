@@ -1,4 +1,5 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY . .
-CMD ["python","helloworld.py"]
+COPY helloworld.py .
+CMD ["python", "helloworld.py"]
+
